@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetConnect ISP - Usage Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-wifi"></i>
+                <h1>NetConnect<span>ISP</span></h1>
+            </div>
+            <p class="tagline">Smart Internet Solutions for Everyone</p>
+        </header>
+
+        <div class="main-content">
+            <div class="calculator-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-calculator"></i> Internet Usage Calculator</h2>
+                    <p>Calculate your monthly internet bill based on package and usage</p>
+                </div>
+
+                <form action="calculate.php" method="POST" class="calculator-form">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Customer Information</h3>
+                        <div class="form-group">
+                            <label for="customerName">Customer Name</label>
+                            <input type="text" id="customerName" name="customerName" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerId">Customer ID</label>
+                            <input type="text" id="customerId" name="customerId" required placeholder="Enter your customer ID">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-network-wired"></i> Connection Details</h3>
+                        <div class="form-group">
+                            <label for="connectionType">Connection Type</label>
+                            <select id="connectionType" name="connectionType" required>
+                                <option value="" disabled selected>Select connection type</option>
+                                <option value="normal">Normal Connection</option>
+                                <option value="fiber">Fiber Connection (+Rs. 760 rental)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-box"></i> Internet Package</h3>
+                        <div class="package-options">
+                            <div class="package-card">
+                                <input type="radio" id="basic" name="package" value="basic" required>
+                                <label for="basic">
+                                    <div class="package-header">
+                                        <i class="fas fa-home"></i>
+                                        <h4>Basic</h4>
+                                    </div>
+                                    <div class="package-price">Rs. 760/month</div>
+                                    <p class="package-desc">Essential internet for light users</p>
+                                </label>
+                            </div>
+                            
+                            <div class="package-card">
+                                <input type="radio" id="webLite" name="package" value="webLite">
+                                <label for="webLite">
+                                    <div class="package-header">
+                                        <i class="fas fa-laptop"></i>
+                                        <h4>Web Lite</h4>
+                                    </div>
+                                    <div class="package-price">Rs. 1,520/month</div>
+                                    <p class="package-desc">Perfect for browsing & streaming</p>
+                                </label>
+                            </div>
+                            
+                            <div class="package-card">
+                                <input type="radio" id="anyBlast" name="package" value="anyBlast">
+                                <label for="anyBlast">
+                                    <div class="package-header">
+                                        <i class="fas fa-bolt"></i>
+                                        <h4>Any Blast</h4>
+                                    </div>
+                                    <div class="package-price">Rs. 2,340/month</div>
+                                    <p class="package-desc">High-speed for power users</p>
+                                </label>
+                            </div>
+                            
+                            <div class="package-card">
+                                <input type="radio" id="familyPlan" name="package" value="familyPlan">
+                                <label for="familyPlan">
+                                    <div class="package-header">
+                                        <i class="fas fa-users"></i>
+                                        <h4>Family Plan</h4>
+                                    </div>
+                                    <div class="package-price">Rs. 3,790/month</div>
+                                    <p class="package-desc">Ultimate plan for entire family</p>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-database"></i> Extra Data Usage</h3>
+                        <div class="form-group">
+                            <label for="extraGB">Extra GB Used (beyond package limit)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="extraGB" name="extraGB" min="0" max="1000" value="0" required>
+                                <span class="unit">GB</span>
+                            </div>
+                            <p class="input-hint">Enter the number of extra GB consumed</p>
+                        </div>
+                        
+                        <div class="rate-info">
+                            <h4><i class="fas fa-info-circle"></i> Extra GB Rate Structure:</h4>
+                            <ul class="rate-list">
+                                <li>1 GB - 4 GB: <span class="rate">Rs. 100 per GB</span></li>
+                                <li>5 GB - 19 GB: <span class="rate">Rs. 85 per GB</span></li>
+                                <li>20 GB - 49 GB: <span class="rate">Rs. 75 per GB</span></li>
+                                <li>50 GB upwards: <span class="rate">Rs. 60 per GB</span></li>
+                            </ul>
+                            <div class="example-box">
+                                <p><strong>Example Calculation for 54 extra GB:</strong></p>
+                                <p>(4 × 100) + (15 × 85) + (30 × 75) + (5 × 60) = Rs. 4,225</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-calculator"></i> Calculate Bill
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="info-sidebar">
+                <div class="info-card">
+                    <h3><i class="fas fa-info-circle"></i> Package Details</h3>
+                    <div class="package-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Basic Package:</span>
+                            <span class="detail-value">Rs. 760/month</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Web Lite Package:</span>
+                            <span class="detail-value">Rs. 1,520/month</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Any Blast Package:</span>
+                            <span class="detail-value">Rs. 2,340/month</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Family Plan:</span>
+                            <span class="detail-value">Rs. 3,790/month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-bolt"></i> Fiber Connection</h3>
+                    <p>For fiber connections, an additional rental of <strong>Rs. 760</strong> is charged.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-question-circle"></i> How It Works</h3>
+                    <ol class="steps-list">
+                        <li>Select your internet package</li>
+                        <li>Enter extra GB used beyond limit</li>
+                        <li>Choose connection type</li>
+                        <li>Click calculate to see detailed bill</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>© 2024 NetConnect ISP. All rights reserved.</p>
+            <p class="footer-links">
+                <a href="#"><i class="fas fa-phone"></i> Contact Support</a> | 
+                <a href="#"><i class="fas fa-file-alt"></i> Terms of Service</a> | 
+                <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Form validation and interaction
+        document.addEventListener('DOMContentLoaded', function() {
+            const extraGBInput = document.getElementById('extraGB');
+            const form = document.querySelector('.calculator-form');
+            
+            // Prevent form submission for demo if needed
+            form.addEventListener('submit', function(e) {
+                // Validation happens on server side
+                console.log('Form submitted');
+            });
+            
+            // Package selection styling
+            const packageCards = document.querySelectorAll('.package-card');
+            packageCards.forEach(card => {
+                const radio = card.querySelector('input[type="radio"]');
+                card.addEventListener('click', function() {
+                    packageCards.forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+                
+                if (radio.checked) {
+                    card.classList.add('selected');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
